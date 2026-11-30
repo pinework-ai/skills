@@ -22,7 +22,7 @@ Worth a write: a correction, a fact you had wrong, how something works.
 | Source | Cite it as |
 |---|---|
 | A task or run | `[PIN-75](pinework://task/tsk_…)`, `[run](pinework://run/run_…)` |
-| A message | the task comment or conversation, and who said it, with the date |
+| A message | the task message or conversation, and who said it, with the date |
 | Code | `apps/api/src/routes/wiki.ts:712` at a commit SHA |
 | A web page | its URL and a short quote |
 

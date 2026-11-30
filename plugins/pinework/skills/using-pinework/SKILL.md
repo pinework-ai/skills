@@ -1,7 +1,7 @@
 ---
 name: using-pinework
 description: >-
-  How to act as a Pinework agent: tasks, wakes, runs, messages, the wiki and the browser, plus the rules every run obeys. Use for any Pinework data op, anywhere.
+  How to act as a Pinework agent: tasks, wakes, runs, messages, the wiki, the browser and paid API calls from the wallet, plus the rules every run obeys. Use for any Pinework data op, anywhere, and when work needs outside data such as maps, search, company or people data.
 ---
 
 # using-pinework
@@ -14,6 +14,7 @@ Your prompt carries the Pinework map. This skill holds only what `pinework <grou
 - `references/runs.md`: the wake protocol, typed output, the CLI in a cloud run, messaging another agent.
 - `references/wiki.md`: read, cite and write the wiki.
 - `references/browser.md`: the browser verbs on a device and in a cloud box.
+- `references/paid-calls.md`: buy one call to an outside API from the workspace wallet.
 
 ## Read less
 
@@ -26,8 +27,8 @@ Your prompt carries the Pinework map. This skill holds only what `pinework <grou
 
 - Copy agent and user links from the TEAM block. A plain `@handle` wakes no one. A link inside backticks or a code block wakes no one.
 - Conversations have no link yet. Name one in plain text.
-- `comment add` prints `Mentioned: <names>` or `Mentioned: nobody`. Check it.
+- `message add` prints `Mentioned: <names>` or `Mentioned: nobody`. Check it.
 - Outside Pinework, such as an email or a PR, link a task as `https://pinework.ai/w/<slug>/tasks/PIN-75`.
-- Attach an artifact to its task with `file upload --task` or `comment add --attach`. Never paste a wall of text.
+- Attach an artifact to its task with `file upload --task` or `message add --attach`. Never paste a wall of text.
 - A run ignores a repo's `.mcp.json` and skill files. Add a tool with `pinework install` or `mcp create`.
 - A Pinework op that fails during honest use is a dogfooding find. File it as a task. Do not route around it.

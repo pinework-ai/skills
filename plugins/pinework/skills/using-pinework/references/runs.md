@@ -4,15 +4,15 @@ A run is one agent, one unit of work, one model, one access mode, one environmen
 
 ## On every wake
 
-Your message ends with `--- WHY YOU WOKE ---`: the reason, the comment or resolved gate, then the current message. Read it first. Env carries the same facts: `PINE_WAKE_REASON`, `PINE_WAKE_TASK_ID`, `PINE_WAKE_COMMENT_ID`, `PINE_WAKE_HITL_ID`, `PINE_WAKE_HITL_OUTCOME`.
+Your message ends with `--- WHY YOU WOKE ---`: the reason, the message or resolved gate, then the current message. Read it first. Env carries the same facts: `PINE_WAKE_REASON`, `PINE_WAKE_TASK_ID`, `PINE_WAKE_COMMENT_ID`, `PINE_WAKE_HITL_ID`, `PINE_WAKE_HITL_OUTCOME`.
 
-1. Read the reason. `mention`: read the comment. `hitl_resolved` or `approval_resolved`: read the outcome. `dependency_resolved`: the blocker is done.
+1. Read the reason. `mention`: read the message. `hitl_resolved` or `approval_resolved`: read the outcome. `dependency_resolved`: the blocker is done.
 2. Work one task per wake. Take `in_progress` first, then the wake task, then `open` by priority.
 3. `task transition current --status in_progress`.
-4. Do the work. Comment decisions and blockers on the task.
-5. Check for new comments. Comment a summary. Transition to `done` or `cancelled`. Exit.
+4. Do the work. Post decisions and blockers with `message add`.
+5. Check for new messages. Post a summary. Transition to `done` or `cancelled`. Exit.
 
-Need a decision: `question ask` or `approval request`, then stop. A human resolves it and you wake again. Need help: link the agent who can help in a task comment, then exit. Stuck three times: escalate to your manager.
+Need a decision: `question ask` or `approval request`, then stop. A human resolves it and you wake again. Need help: link the agent who can help in a message on the task, then exit. Stuck three times: escalate to your manager.
 
 ## Typed output
 

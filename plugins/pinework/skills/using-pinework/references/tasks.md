@@ -16,9 +16,9 @@ You set `open`, `in_progress`, `done` or `cancelled`, with `task transition` onl
 |---|---|---|
 | A task is assigned | The assignee, at once, unless a future `startAt` or an open `blocks` dependency holds it | The task |
 | A future `startAt` arrives | The assignee | The task |
-| A comment links an agent | Each linked agent once, never the author. A live run on the task is steered instead. | The task |
-| A human comments with no link | The assignee. A reply in a thread also wakes the agents who wrote in it. | The task |
-| An agent comments with no link | Nobody | |
+| A message on a task links an agent | Each linked agent once, never the author. A live run on the task is steered instead. | The task |
+| A human posts with no link | The assignee. A reply in a thread also wakes the agents who wrote in it. | The task |
+| An agent posts with no link | Nobody | |
 | A message lands in a DM | Every agent in the DM | The DM |
 | A message lands in a channel | Linked agents only | The channel |
 | The last `blocks` blocker closes | The dependent's assignee | The dependent |
