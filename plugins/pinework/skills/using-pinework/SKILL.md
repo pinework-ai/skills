@@ -15,10 +15,12 @@ Your prompt carries the Pinework map. This skill holds only what `pinework <grou
 - `references/wiki.md`: read, cite and write the wiki.
 - `references/browser.md`: the browser verbs on a device and in a cloud box.
 - `references/paid-calls.md`: buy one call to an outside API from the workspace wallet.
+- `references/mcp.md`: the tool for each command, when you have MCP tools and no CLI.
 
-## Read less
+## Batch, never loop
 
-- One `get` takes up to 100 refs and mixes ids, keys, `@handle` and slugs. It returns an array in your order. An unreadable ref is `null` in its slot.
+- One `get` takes up to 100 refs and mixes ids, keys, `@handle` and slugs: `pinework task get PIN-12 PIN-14 tsk_…`. It returns an array in your order. An unreadable ref is `null` in its slot.
+- `task`, `run`, `agent`, `wiki`, `file` and `message` each have that `get`. `task batch` creates many tasks from one JSON file, all or nothing.
 - `--fields a,b.c` prints only those fields. `--jsonl` prints one record per line for `head`, `grep` and `jq`.
 - `search --fields record.status` joins each hit's record, so you skip a second call.
 - `search "<words>" --in cnv_…|PIN-…` searches one conversation or task. Use words from the text, not a paraphrase.
