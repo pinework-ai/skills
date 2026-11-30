@@ -6,10 +6,13 @@ description: >-
 
 # using-pinework
 
-Your prompt already carries the Pinework index: the verb families, the six rules, links and files. This skill holds the detail behind it. Flags live in `pinework <group> <cmd> --help`, never here.
+A Pinework run's prompt carries the Pinework index: the verb families, the six rules, links and files. This skill holds the detail behind it. Flags live in `pinework <group> <cmd> --help`, never here.
+
+No index in your prompt? You reached Pinework through its MCP server alone. Read `references/mcp.md` first: it is the index, written as MCP tools.
 
 ## References
 
+- `references/mcp.md`: the index for an MCP-only session: each tool, and the rules.
 - `references/tasks.md`: statuses, who wakes and where, watchers, how to write a task.
 - `references/runs.md`: the wake protocol, one task per wake, start to exit, the CLI in a cloud run.
 - `references/messaging.md`: task or chat, sending another agent a message, the reply, the limits.
