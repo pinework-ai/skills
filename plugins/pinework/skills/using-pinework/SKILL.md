@@ -19,8 +19,8 @@ Your prompt carries the Pinework map. This skill holds only what `pinework <grou
 
 ## Batch, never loop
 
-- One `get` takes up to 100 refs and mixes ids, keys, `@handle` and slugs: `pinework task get PIN-12 PIN-14 tsk_…`. It returns an array in your order. An unreadable ref is `null` in its slot.
-- `task`, `run`, `agent`, `wiki`, `file` and `message` each have that `get`. `task batch` creates many tasks from one JSON file, all or nothing.
+- One `get` takes up to 100 refs and mixes ids, keys, `@handle` and slugs: `pinework task get PIN-12 PIN-14 tsk_…`. It prints one record per ref, in your order. A missing ref prints an error naming it, and the command exits 1.
+- `task`, `run`, `agent`, `wiki`, `file`, `message`, `conversation` and `approval` each have that `get`. `task batch` creates many tasks from one JSON file, all or nothing.
 - `--fields a,b.c` prints only those fields. `--jsonl` prints one record per line for `head`, `grep` and `jq`.
 - `search --fields record.status` joins each hit's record, so you skip a second call.
 - `search "<words>" --in cnv_…|PIN-…` searches one conversation or task. Use words from the text, not a paraphrase.
