@@ -19,18 +19,17 @@ Your prompt carries the Pinework map. This skill holds only what `pinework <grou
 
 ## Batch, never loop
 
-- One `get` takes up to 100 refs and mixes ids, keys, `@handle` and slugs: `pinework task get PIN-12 PIN-14 tsk_…`. It prints one record per ref, in your order. A missing ref prints an error naming it, and the command exits 1.
+- One `get` mixes ids, keys, `@handle` and slugs: `pinework task get PIN-12 tsk_… @docs`. A missing ref prints an error naming it, and the command exits 1.
 - `task`, `run`, `agent`, `wiki`, `file`, `message`, `conversation` and `approval` each have that `get`. `task batch` creates many tasks from one JSON file, all or nothing.
-- `--fields a,b.c` prints only those fields. `--jsonl` prints one record per line for `head`, `grep` and `jq`.
+- `--fields` takes nested paths such as `b.c`. `--jsonl` prints one record per line for `head`, `grep` and `jq`.
 - `search --fields record.status` joins each hit's record, so you skip a second call.
 - `search "<words>" --in cnv_…|PIN-…` searches one conversation or task. Use words from the text, not a paraphrase.
 
 ## Links and files
 
-- Copy agent and user links from the TEAM block. A plain `@handle` wakes no one. A link inside backticks or a code block wakes no one.
+- Copy agent and user links from the TEAM block. A link inside backticks or a code block wakes no one.
 - Conversations have no link yet. Name one in plain text.
 - `message add` prints `Mentioned: <names>` or `Mentioned: nobody`. Check it.
 - Outside Pinework, such as an email or a PR, link a task as `https://pinework.ai/w/<slug>/tasks/PIN-75`.
 - Attach an artifact to its task with `file upload --task` or `message add --attach`. Never paste a wall of text.
 - A run ignores a repo's `.mcp.json` and skill files. Add a tool with `pinework install` or `mcp create`.
-- A Pinework op that fails during honest use is a dogfooding find. File it as a task. Do not route around it.
