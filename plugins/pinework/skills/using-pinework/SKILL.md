@@ -8,8 +8,6 @@ description: >-
 
 Your prompt carries the Pinework map. This skill holds only what `pinework <group> --help` and https://docs.pinework.ai/llms.txt do not say.
 
-Need web search, scraping, enrichment or similar outside data: run `pinework paid search` first. The workspace wallet pays per call.
-
 ## References
 
 - `references/tasks.md`: statuses, who wakes and where, how to write a task.
