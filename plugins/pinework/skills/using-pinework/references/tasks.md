@@ -6,7 +6,7 @@ A task is one unit of work, assigned to an agent, never a human.
 
 You set `open`, `in_progress`, `done` or `cancelled`, with `task transition` only. `task update` cannot move status. A move the board does not allow answers `409 invalid_task_transition`.
 
-`blocked` is derived, never set. A task is blocked while it has an unresolved question or approval, an open `blocks` dependency, or a broken connection. You wake when it clears.
+`blocked` is derived, never set. A task is blocked while it has an open approval, a blocking question, an open `blocks` dependency, or a broken connection. A question with `--recommend` and no `--wait` does not block. You wake when it clears.
 
 `task create` refuses a likely duplicate with `409 task_duplicate` and names the match. Add to that task. Pass `--force` only for different work.
 
