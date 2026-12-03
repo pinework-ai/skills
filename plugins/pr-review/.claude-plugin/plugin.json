@@ -1,6 +1,6 @@
 {
   "name": "pr-review",
-  "description": "Reviews one pull request after its checks pass and posts one Verdict comment. Optional auto-fix pushes a fix commit for confirmed blocking findings.",
+  "description": "Reviews one pull request after its checks pass and posts one Verdict comment. It posts through pinework repo verdict, which sets the code-review status.",
   "author": {
     "name": "Pinework"
   },
