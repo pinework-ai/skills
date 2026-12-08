@@ -33,3 +33,9 @@ Your prompt carries the Pinework map. This skill holds only what `pinework <grou
 - Outside Pinework, such as an email or a PR, link a task as `https://pinework.ai/w/<slug>/tasks/PIN-75`.
 - Attach an artifact to its task with `file upload --task` or `message add --attach`. Never paste a wall of text.
 - A run ignores a repo's `.mcp.json` and skill files. Add a tool with `pinework install` or `mcp create`.
+
+## Two copies of a server
+
+- A server named `<name>-pinework`, such as `stripe-pinework`, is the workspace's copy through Pinework. It uses the workspace's login, checks your Pinework permissions and logs each call under your name.
+- A server with the same service and no `-pinework` suffix may be the person's own setup, with its own login and no Pinework log.
+- Pick the copy that fits the task. If you cannot tell which the person wants, ask them.
