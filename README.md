@@ -29,21 +29,20 @@ mkdir -p ~/.codex/skills && cp -R "${TMPDIR:-/tmp}/pinework-skills/plugins/pinew
 
 Restart the agent after you install.
 
-## pr-review: a PR reviewer with optional auto-fix
+## pr-review: a PR reviewer
 
-`pr-review` reviews one pull request at one head and posts one comment. Its first line is `Verdict: APPROVE at <sha>` or `Verdict: CHANGES at <sha>`. It never posts inline comments.
+`pr-review` reviews one pull request at one head and posts its verdict with `pinework repo verdict`. The server sets the `code-review` status at the head and posts one comment. Its first line is `Verdict: APPROVE at <sha>` or `Verdict: CHANGES at <sha>`. It never posts inline comments.
 
 - It runs Anthropic's [code-review](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review) command, vendored unchanged (Apache-2.0, see `plugins/pr-review/NOTICE`).
 - It adds a Spec check adapted from [mattpocock/skills](https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review) (MIT): does the diff do what the issue or PR asked?
 - A fresh subagent checks each finding. Only confirmed findings block.
-- With auto-fix on, it pushes one fix commit to the PR branch for confirmed blocking findings. It stops after 2 such commits per PR. It never opens a new PR, issue or task, and skips fork PRs.
+- It never pushes code or opens a PR, issue or task. A CHANGES goes back to the PR author.
 
 ### Configure it
 
 Add `.github/pr-review.yml` to your default branch. The reviewer reads it from the PR's base branch, so a PR cannot change its own review.
 
 ```yaml
-autofix: off        # on | off. Default off.
 rules:              # files the review checks the diff against
   - AGENTS.md
   - CONTRIBUTING.md
